@@ -144,32 +144,20 @@
 
 <script>
 const music = document.getElementById("bgMusic");
-const btn = document.getElementById("musicToggle");
+const surpriseBtn = document.getElementById("openSurprise");
 
-music.volume = 1;
-
-async function startMusic() {
+surpriseBtn.addEventListener("click", async function() {
     try {
         await music.play();
-        btn.textContent = "♫ Music ON";
     } catch (error) {
-        btn.textContent = "♫ Tap to Play";
+        console.log("Music could not start", error);
     }
-}
 
-window.addEventListener("load", startMusic);
-
-btn.addEventListener("click", async () => {
-    if (music.paused) {
-        await startMusic();
-    } else {
-        music.pause();
-        btn.textContent = "♫ Music OFF";
-    }
+    document.getElementById("memories").scrollIntoView({
+        behavior: "smooth"
+    });
 });
 </script>
-</body>
-   
 
 
 </body>
