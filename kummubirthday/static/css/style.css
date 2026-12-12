@@ -643,3 +643,69 @@ body {
   cursor: pointer;
   box-shadow: 0 4px 15px #0002;
 }
+
+
+/* NATURAL PHOTO CUTOUT GALLERY
+   Use transparent PNG files for the gallery photos for the cutout effect. */
+.photo-grid {
+    align-items: end;
+    gap: clamp(18px, 3vw, 42px);
+}
+
+.photo-card {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 8px 8px 14px;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+    overflow: visible;
+}
+
+.photo-card:hover {
+    transform: translateY(-8px);
+}
+
+.photo-card img,
+.photo-card img.memory-cutout {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: clamp(230px, 34vw, 390px);
+    object-fit: contain;
+    object-position: center bottom;
+    border-radius: 0;
+    background: transparent;
+    filter: drop-shadow(0 14px 16px rgba(116, 55, 79, 0.20));
+}
+
+.photo-card p {
+    position: relative;
+    z-index: 1;
+    margin: 10px 0 0;
+    padding: 7px 15px;
+    max-width: 100%;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.58);
+    color: #a83261;
+    font-size: 1rem;
+    line-height: 1.45;
+    backdrop-filter: blur(7px);
+}
+
+@media (max-width: 600px) {
+    .photo-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .photo-card img,
+    .photo-card img.memory-cutout {
+        height: min(78vw, 360px);
+    }
+}
+
