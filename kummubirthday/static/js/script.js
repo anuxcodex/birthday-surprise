@@ -95,3 +95,29 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+<script>
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicToggle");
+
+music.volume = 1;
+
+async function startMusic() {
+  try {
+    await music.play();
+    btn.textContent = "♫ Music ON";
+  } catch (error) {
+    btn.textContent = "♫ Tap to Play";
+  }
+}
+
+window.addEventListener("load", startMusic);
+
+btn.addEventListener("click", async () => {
+  if (music.paused) {
+    await startMusic();
+  } else {
+    music.pause();
+    btn.textContent = "♫ Music OFF";
+  }
+});
+</script>
