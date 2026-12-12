@@ -146,6 +146,17 @@
 const music = document.getElementById("bgMusic");
 const btn = document.getElementById("musicToggle");
 
+window.addEventListener("load", async () => {
+  music.volume = 1;
+
+  try {
+    await music.play();
+    btn.textContent = "♫ Music ON";
+  } catch (error) {
+    btn.textContent = "♫ Tap to Play";
+  }
+});
+
 btn.addEventListener("click", async () => {
   if (music.paused) {
     await music.play();
