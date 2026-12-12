@@ -181,14 +181,27 @@ body {
 .welcome {
     position: relative;
     z-index: 2;
-    min-height: 480px;
+    min-height: 520px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    border: 2px solid rgba(255,255,255,0.8);
-    background: rgba(255,255,255,0.65);
-    backdrop-filter: blur(12px);
+    text-align: center;
+    border: 2px solid rgba(255,255,255,0.82);
+    border-radius: 28px;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(255, 220, 235, 0.10) 0%,
+            rgba(255, 230, 240, 0.48) 36%,
+            rgba(255, 239, 246, 0.94) 66%,
+            rgba(255, 239, 246, 0.98) 100%
+        ),
+        url("../photos/kummu-welcome-eyes.jpg") center top / 100% 390px no-repeat,
+        #ffeaf2;
+    box-shadow: 0 18px 48px rgba(168, 50, 97, 0.16);
+    backdrop-filter: blur(2px);
 }
 
 .welcome-flowers {
@@ -645,67 +658,25 @@ body {
 }
 
 
-/* NATURAL PHOTO CUTOUT GALLERY
-   Use transparent PNG files for the gallery photos for the cutout effect. */
-.photo-grid {
-    align-items: end;
-    gap: clamp(18px, 3vw, 42px);
-}
-
-.photo-card {
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 8px 8px 14px;
-    box-shadow: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    min-width: 0;
-    overflow: visible;
-}
-
-.photo-card:hover {
-    transform: translateY(-8px);
-}
-
-.photo-card img,
-.photo-card img.memory-cutout {
-    display: block;
-    width: auto;
-    max-width: 100%;
-    height: clamp(230px, 34vw, 390px);
-    object-fit: contain;
-    object-position: center bottom;
-    border-radius: 0;
-    background: transparent;
-    filter: drop-shadow(0 14px 16px rgba(116, 55, 79, 0.20));
-}
-
-.photo-card p {
+/* Welcome text clarity over the portrait background */
+.welcome-flowers,
+.welcome-small,
+.welcome h1,
+.welcome > p,
+.welcome-footer,
+.welcome .surprise-button {
     position: relative;
     z-index: 1;
-    margin: 10px 0 0;
-    padding: 7px 15px;
-    max-width: 100%;
-    border-radius: 24px;
-    background: rgba(255, 255, 255, 0.58);
-    color: #a83261;
-    font-size: 1rem;
-    line-height: 1.45;
-    backdrop-filter: blur(7px);
+}
+
+.welcome h1 {
+    text-shadow: 0 2px 12px rgba(255,255,255,0.72);
 }
 
 @media (max-width: 600px) {
-    .photo-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-    }
-
-    .photo-card img,
-    .photo-card img.memory-cutout {
-        height: min(78vw, 360px);
+    .welcome {
+        min-height: 560px;
+        padding: 30px 18px;
+        background-size: 100% 340px, 100% 300px, auto;
     }
 }
-
