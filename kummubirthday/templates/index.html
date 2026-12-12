@@ -136,5 +136,29 @@
     <div class="celebration-hearts">💗 🎊 💖 🎉 💗</div>
 </div>
 </section>
+    <audio id="bgMusic" loop>
+  <source src="{{ url_for('static', filename='music/birthday.mp3') }}" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" class="music-btn">♫ Music OFF</button>
+
+<script>
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicToggle");
+
+btn.addEventListener("click", async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      btn.textContent = "♫ Music ON";
+    } catch (error) {
+      btn.textContent = "♫ Tap to play";
+    }
+  } else {
+    music.pause();
+    btn.textContent = "♫ Music OFF";
+  }
+});
+</script>
 </body>
 </html>
