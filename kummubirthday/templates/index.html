@@ -136,18 +136,25 @@
     <div class="celebration-hearts">💗 🎊 💖 🎉 💗</div>
 </div>
 </section>
-<audio id="bgMusic" autoplay loop>
+<audio id="bgMusic" loop>
     <source src="{{ url_for('static', filename='music/birthday.mp3') }}" type="audio/mpeg">
 </audio>
 
+<!-- Music ON/OFF Toggle -->
+<button id="musicToggle" class="music-btn" type="button">
+    🔇 Music OFF
+</button>
 
 <script>
 const music = document.getElementById("bgMusic");
 const surpriseBtn = document.getElementById("openSurprise");
+const musicToggle = document.getElementById("musicToggle");
 
+// Open Your Surprise: Start music and scroll to memories
 surpriseBtn.addEventListener("click", async function() {
     try {
         await music.play();
+        musicToggle.textContent = "🔊 Music ON";
     } catch (error) {
         console.log("Music could not start", error);
     }
@@ -156,7 +163,23 @@ surpriseBtn.addEventListener("click", async function() {
         behavior: "smooth"
     });
 });
+
+// Separate Music ON/OFF toggle
+musicToggle.addEventListener("click", async function() {
+    if (music.paused) {
+        try {
+            await music.play();
+            musicToggle.textContent = "🔊 Music ON";
+        } catch (error) {
+            console.log("Music could not start", error);
+        }
+    } else {
+        music.pause();
+        musicToggle.textContent = "🔇 Music OFF";
+    }
+});
 </script>
+
 
 
 </body>
