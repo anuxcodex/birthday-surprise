@@ -94,3 +94,617 @@ button:hover {
 }
 
 .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.photo-card {
+    background: white;
+    padding: 12px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(180, 70, 110, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.photo-card:hover {
+    transform: translateY(-7px);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.photo-card p {
+    margin: 12px 0 3px;
+    font-size: 1rem;
+    color: #a83261;
+}
+
+@media (max-width: 600px) {
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+body {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.gallery {
+    width: 100%;
+    max-width: 1000px;
+    margin: 30px auto 60px;
+}
+
+.photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.photo-card img {
+    height: 350px;
+    object-fit: cover;
+}
+
+@media (max-width: 600px) {
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* FLORAL WELCOME PAGE */
+
+body {
+    position: relative;
+    overflow-x: hidden;
+    background: linear-gradient(
+        135deg,
+        #fff0f3,
+        #ffe3e9,
+        #fff5df,
+        #fffaf0
+    );
+}
+
+.welcome {
+    position: relative;
+    z-index: 2;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(12px);
+}
+
+.welcome-flowers {
+    font-size: 42px;
+    margin-bottom: 20px;
+    animation: flowerGlow 3s ease-in-out infinite;
+}
+
+.welcome-small {
+    color: #b45b76;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.welcome h1 {
+    font-family: Georgia, serif;
+    color: #a83261;
+    font-size: clamp(2.3rem, 6vw, 4rem);
+}
+
+.welcome p {
+    max-width: 600px;
+}
+
+.surprise-button {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, #e75480, #c44569);
+    padding: 17px 30px;
+    border-radius: 40px;
+    font-size: 17px;
+    margin: 15px;
+    box-shadow: 0 8px 25px rgba(190,54,112,0.25);
+    transition: 0.3s;
+}
+
+.surprise-button:hover {
+    transform: scale(1.07);
+}
+
+.welcome-footer {
+    margin-top: 25px;
+    font-size: 15px;
+    color: #bd6480;
+}
+
+/* FLOATING FLOWERS */
+
+.flower {
+    position: fixed;
+    z-index: 1;
+    font-size: 40px;
+    pointer-events: none;
+    animation: floatFlower 6s ease-in-out infinite;
+}
+
+.flower-one {
+    top: 10%;
+    left: 7%;
+}
+
+.flower-two {
+    top: 20%;
+    right: 9%;
+    animation-delay: 1s;
+}
+
+.flower-three {
+    bottom: 15%;
+    left: 10%;
+    animation-delay: 2s;
+}
+
+.flower-four {
+    bottom: 12%;
+    right: 8%;
+    animation-delay: 1.5s;
+}
+
+.flower-five {
+    top: 55%;
+    left: 3%;
+    animation-delay: 3s;
+}
+
+@keyframes floatFlower {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(15deg);
+    }
+}
+
+@keyframes flowerGlow {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@media (max-width: 600px) {
+    .flower {
+        font-size: 27px;
+    }
+
+    .welcome {
+        min-height: 420px;
+        padding: 30px 18px;
+    }
+}
+
+/* FALLING FLOWER PETALS */
+
+.falling-petal {
+    position: fixed;
+    top: -50px;
+    z-index: 10;
+    pointer-events: none;
+    animation: petalFall linear forwards;
+    opacity: 0.85;
+}
+
+@keyframes petalFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+/* KUMMU'S INTERACTIVE BIRTHDAY CAKE */
+
+.birthday-cake-section {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 65px 20px;
+    text-align: center;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.72);
+    overflow: hidden;
+}
+
+.cake-tag {
+    color: #bd6480;
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+
+.birthday-cake-section h2 {
+    color: #a83261;
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 5vw, 38px);
+}
+
+.cake-message {
+    color: #92536a;
+}
+
+.cake-scene {
+    position: relative;
+    width: 320px;
+    height: 260px;
+    max-width: 100%;
+    margin: 25px auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.cake-plate {
+    position: absolute;
+    bottom: 18px;
+    width: 290px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(#fff, #e8b9c9);
+    box-shadow: 0 8px 15px #d99aaf55;
+}
+
+.cake {
+    position: relative;
+    width: 230px;
+    height: 175px;
+    margin-top: 20px;
+}
+
+.cake-half {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    transition: transform 1s ease;
+}
+
+.cake-left {
+    left: 0;
+}
+
+.cake-right {
+    right: 0;
+}
+
+.cake-top {
+    position: absolute;
+    top: 30px;
+    width: 100%;
+    height: 48px;
+    background: #ffb6c9;
+    border-radius: 50% 50% 12px 12px;
+    border-bottom: 7px solid #f48eae;
+}
+
+.cake-cream {
+    position: absolute;
+    top: 76px;
+    width: 100%;
+    height: 18px;
+    background: #fff0dc;
+}
+
+.cake-layer {
+    position: absolute;
+    top: 91px;
+    width: 100%;
+    height: 43px;
+    background: #d96c94;
+}
+
+.cake-bottom {
+    position: absolute;
+    top: 130px;
+    width: 100%;
+    height: 35px;
+    background: #f5a0b8;
+    border-radius: 0 0 12px 12px;
+}
+
+.cake-left .cake-top {
+    border-radius: 90% 0 0 12px;
+}
+
+.cake-right .cake-top {
+    border-radius: 0 90% 12px 0;
+}
+
+.candle {
+    position: absolute;
+    z-index: 3;
+    top: -12px;
+    left: 35px;
+    width: 12px;
+    height: 45px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+        45deg, #fff, #fff 5px, #e75480 5px, #e75480 10px
+    );
+}
+
+.flame {
+    position: absolute;
+    width: 14px;
+    height: 21px;
+    top: -22px;
+    left: -1px;
+    background: #ffb52e;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 18px #ffb52e;
+    animation: candleFlicker 0.6s infinite alternate;
+}
+
+@keyframes candleFlicker {
+    from { transform: rotate(-45deg) scale(1); }
+    to { transform: rotate(-40deg) scale(1.15); }
+}
+
+.cake-knife {
+    position: absolute;
+    z-index: 5;
+    top: 5px;
+    left: -60px;
+    font-size: 38px;
+    opacity: 0;
+    pointer-events: none;
+    transform: rotate(-35deg);
+}
+
+.cake-scene.cutting .cake-left {
+    transform: translate(-25px, 8px) rotate(-8deg);
+}
+
+.cake-scene.cutting .cake-right {
+    transform: translate(25px, 8px) rotate(8deg);
+}
+
+.cake-scene.cutting .cake-knife {
+    opacity: 1;
+    animation: knifeCut 0.7s ease forwards;
+}
+
+@keyframes knifeCut {
+    0% { left: 10%; top: 0; }
+    50% { left: 48%; top: 100px; }
+    100% { left: 90%; top: 180px; }
+}
+
+.swipe-instruction {
+    color: #a83261;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.cake-celebration {
+    display: none;
+    margin: 25px auto 0;
+    animation: celebrationPop 0.8s ease;
+}
+
+.cake-celebration.show {
+    display: block;
+}
+
+.celebration-hearts {
+    font-size: 30px;
+    animation: flowerGlow 1.5s infinite;
+}
+
+@keyframes celebrationPop {
+    from { opacity: 0; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 600px) {
+    .birthday-cake-section {
+        padding: 45px 12px;
+    }
+}
+/* REALISTIC CAKE SLICE EFFECT */
+
+.cake-half {
+    transform-origin: bottom center;
+}
+
+.cake-scene.cutting .cake-left {
+    transform: translate(-12px, 5px) rotate(-4deg);
+}
+
+.cake-scene.cutting .cake-right {
+    transform: translate(55px, 12px) rotate(12deg);
+}
+
+.cake-scene.cutting .cake-right::after {
+    content: "";
+    position: absolute;
+    top: 78px;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background: repeating-linear-gradient(
+        to bottom,
+        #fff0dc 0px,
+        #fff0dc 10px,
+        #e987aa 10px,
+        #e987aa 20px
+    );
+    border-radius: 0 0 10px 10px;
+}
+
+.cake-scene.cutting .cake-left .cake-top {
+    box-shadow: 0 0 0 2px #fff0dc;
+}
+
+.cake-scene.cutting .cake-right {
+    filter: brightness(1.04);
+}
+
+.cake-scene.cutting .flame {
+    animation: flameOut 0.4s forwards;
+}
+
+@keyframes flameOut {
+    to {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+/* MAGICAL BIRTHDAY WISH */
+
+.birthday-flowers {
+    font-size: 38px;
+    margin-bottom: 15px;
+    animation: flowerGlow 2s infinite;
+}
+
+.birthday-wish {
+    max-width: 550px;
+    margin: 20px auto;
+    color: #96516c;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.cake-celebration h3 {
+    color: #c44569;
+    font-family: Georgia, serif;
+    margin-top: 20px;
+}
+
+.cake-celebration.show {
+    animation: birthdayReveal 1.2s ease;
+}
+
+@keyframes birthdayReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.8);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+.music-btn {
+  position: fixed;
+  bottom: 22px;
+  right: 20px;
+  z-index: 9999;
+  background: #ffe4ef;
+  color: #a33c72;
+  border: 1px solid #f3b5ce;
+  border-radius: 30px;
+  padding: 12px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px #0002;
+}
+
+
+/* NATURAL PHOTO CUTOUT GALLERY
+   Use transparent PNG files for the gallery photos for the cutout effect. */
+.photo-grid {
+    align-items: end;
+    gap: clamp(18px, 3vw, 42px);
+}
+
+.photo-card {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 8px 8px 14px;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+    overflow: visible;
+}
+
+.photo-card:hover {
+    transform: translateY(-8px);
+}
+
+.photo-card img,
+.photo-card img.memory-cutout {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: clamp(230px, 34vw, 390px);
+    object-fit: contain;
+    object-position: center bottom;
+    border-radius: 0;
+    background: transparent;
+    filter: drop-shadow(0 14px 16px rgba(116, 55, 79, 0.20));
+}
+
+.photo-card p {
+    position: relative;
+    z-index: 1;
+    margin: 10px 0 0;
+    padding: 7px 15px;
+    max-width: 100%;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.58);
+    color: #a83261;
+    font-size: 1rem;
+    line-height: 1.45;
+    backdrop-filter: blur(7px);
+}
+
+@media (max-width: 600px) {
+    .photo-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .photo-card img,
+    .photo-card img.memory-cutout {
+        height: min(78vw, 360px);
+    }
+}
