@@ -6,6 +6,118 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>For My Kummu ❤️</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+\n<style>
+/* Option 2: magical pink birthday celebration */
+.birthday-script-title {
+    font-family: 'Dancing Script', cursive !important;
+    font-size: clamp(2.5rem, 8vw, 4.6rem) !important;
+    line-height: 1.12;
+    color: #c44579 !important;
+    text-shadow: 0 3px 18px rgba(255, 151, 190, .42);
+    margin: 12px auto 20px;
+    animation: birthdayTitleReveal 1.25s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes birthdayTitleReveal {
+    0% { opacity: 0; transform: translateY(22px) scale(.92); }
+    65% { opacity: 1; transform: translateY(-4px) scale(1.025); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.birthday-cake-section { isolation: isolate; }
+.birthday-cake-section.party-started::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 40%, rgba(255,214,231,.65), transparent 68%);
+    animation: partyGlow 2.8s ease-in-out infinite alternate;
+}
+@keyframes partyGlow { from { opacity: .35; } to { opacity: 1; } }
+.party-effects {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    overflow: hidden;
+    pointer-events: none;
+}
+.party-balloon {
+    position: absolute;
+    bottom: -125px;
+    left: var(--x);
+    width: 38px;
+    height: 49px;
+    border-radius: 52% 52% 48% 48%;
+    background: var(--balloon-color);
+    box-shadow: inset -7px -5px 0 rgba(120,35,70,.10), inset 7px 5px 9px rgba(255,255,255,.5), 0 5px 14px rgba(180,70,110,.12);
+    animation: balloonRise var(--duration) ease-in var(--delay) forwards;
+}
+.party-balloon::before {
+    content: '';
+    position: absolute;
+    width: 8px; height: 7px;
+    left: 15px; bottom: -4px;
+    background: var(--balloon-color);
+    clip-path: polygon(0 0,100% 0,50% 100%);
+}
+.party-balloon::after {
+    content: '';
+    position: absolute;
+    top: 54px; left: 18px;
+    width: 1px; height: 85px;
+    background: rgba(160,100,125,.5);
+}
+@keyframes balloonRise {
+    0% { transform: translate3d(0,0,0) rotate(-7deg); opacity: 0; }
+    10% { opacity: .98; }
+    50% { transform: translate3d(18px,-48vh,0) rotate(8deg); }
+    100% { transform: translate3d(-12px,-115vh,0) rotate(-8deg); opacity: 0; }
+}
+.party-confetti {
+    position: absolute;
+    top: -16px;
+    left: var(--x);
+    width: var(--size);
+    height: calc(var(--size) * 1.55);
+    border-radius: 2px;
+    background: var(--confetti-color);
+    opacity: 0;
+    animation: confettiFall var(--duration) linear var(--delay) forwards;
+}
+@keyframes confettiFall {
+    0% { transform: translate3d(0,-10px,0) rotate(0); opacity: 0; }
+    8% { opacity: 1; }
+    100% { transform: translate3d(var(--drift),105vh,0) rotate(760deg); opacity: 0; }
+}
+.party-sparkle {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    font-size: var(--size);
+    opacity: 0;
+    animation: sparklePop 1.8s ease-out var(--delay) both;
+}
+@keyframes sparklePop {
+    0% { opacity: 0; transform: scale(.2) rotate(-25deg); }
+    35% { opacity: 1; transform: scale(1.25) rotate(15deg); }
+    100% { opacity: 0; transform: scale(.6) translateY(-35px) rotate(35deg); }
+}
+@media (max-width: 600px) {
+    .party-balloon { width: 29px; height: 39px; }
+    .party-balloon::after { left: 14px; }
+    .birthday-script-title { padding: 0 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .party-balloon, .party-confetti, .party-sparkle,
+    .birthday-script-title, .birthday-cake-section.party-started::before {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+</style>
+
 </head>
 <body>
 
@@ -41,43 +153,43 @@
 
         <div class="photo-grid">
             <div class="photo-card">
-                <img class="memory-cutout" src="{{ url_for('static', filename='photos/IMG_4180.png') }}" alt="A special memory">
+                <img src="{{ url_for('static', filename='photos/IMG_4180.JPG') }}">
                 <p>Your beautiful smile ❤️</p>
             </div>
             <div class="photo-card">
-                <img class="memory-cutout" src="{{ url_for('static', filename='photos/IMG_4181.png') }}" alt="A special memory">
+                <img src="{{ url_for('static', filename='photos/IMG_4181.JPG') }}">
                 <p>My favourite person 💗</p>
             </div>
             <div class="photo-card">
-                <img class="memory-cutout" src="{{ url_for('static', filename='photos/IMG_4182.png') }}" alt="A special memory">
+                <img src="{{ url_for('static', filename='photos/IMG_4182.JPG') }}">
                 <p>A memory to remember ✨</p>
             </div>
             <div class="photo-card">
-                <img class="memory-cutout" src="{{ url_for('static', filename='photos/IMG_4183.png') }}" alt="A special memory">
+                <img src="{{ url_for('static', filename='photos/IMG_4183.JPG') }}">
                 <p>My happiness 🥰</p>
             </div>
             <div class="photo-card">
-                <img class="memory-cutout" src="{{ url_for('static', filename='photos/IMG_4185.png') }}" alt="A special memory">
+                <img src="{{ url_for('static', filename='photos/IMG_4185.JPG') }}">
                 <p>Forever special ❤️</p>
             </div>
             <div class="photo-card">
-                <img class="memory-cutout" src="{{ url_for('static', filename='photos/IMG_4186.png') }}" alt="A special memory">
+                <img src="{{ url_for('static', filename='photos/IMG_4186.JPG') }}">
                 <p>My favourite memory 💕</p>
             </div>
             <div class="photo-card">
-                <img class="memory-cutout" src="{{ url_for('static', filename='photos/IMG_4187.png') }}" alt="A special memory">
+                <img src="{{ url_for('static', filename='photos/IMG_4187.JPG') }}">
                 <p>Just you and your magic ✨</p>
             </div>
             <div class="photo-card">
-                <img class="memory-cutout" src="{{ url_for('static', filename='photos/IMG_4188.png') }}" alt="A special memory">
+                <img src="{{ url_for('static', filename='photos/IMG_4188.JPG') }}">
                 <p>Beautiful as always 💖</p>
             </div>
             <div class="photo-card">
-                <img class="memory-cutout" src="{{ url_for('static', filename='photos/IMG_4189.png') }}" alt="A special memory">
+                <img src="{{ url_for('static', filename='photos/IMG_4189.JPG') }}">
                 <p>A little piece of my heart ❤️</p>
             </div>
             <div class="photo-card">
-                <img class="memory-cutout" src="{{ url_for('static', filename='photos/IMG_4190.png') }}" alt="A special memory">
+                <img src="{{ url_for('static', filename='photos/IMG_4190.JPG') }}">
                 <p>My forever favourite 🫶</p>
             </div>
         </div>
@@ -122,7 +234,7 @@
     <div class="cake-celebration" id="cakeCelebration">
     <div class="birthday-flowers">🌻 🤍 🌸 🌻</div>
 
-    <h2>Happy Birthday, My Kummu! ❤️</h2>
+    <h2 class="birthday-script-title">Happy Birthday, My Kummu! ❤️</h2>
 
     <p class="birthday-wish">
         Today is all about you, my favourite person.
@@ -136,16 +248,29 @@
     <div class="celebration-hearts">💗 🎊 💖 🎉 💗</div>
 </div>
 </section>
-
-    
-
-    <audio id="bgMusic" loop>
+<audio id="bgMusic" loop>
     <source src="{{ url_for('static', filename='music/birthday.mp3') }}" type="audio/mpeg">
 </audio>
 
-<button id="musicToggle" class="music-btn" type="button">
-    🔇 Music OFF
-</button>
+<button id="musicToggle" type="button" aria-label="Toggle birthday music">🔇 Music OFF</button>
+<style>
+#musicToggle {
+    position: fixed !important;
+    right: 15px !important;
+    bottom: 20px !important;
+    z-index: 999999 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    padding: 12px 18px !important;
+    border: 2px solid #f3b5ce !important;
+    border-radius: 30px !important;
+    background: #ffe4ef !important;
+    color: #a33c72 !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+}
+</style>
 
 <script>
 const music = document.getElementById("bgMusic");
@@ -182,6 +307,69 @@ musicToggle.addEventListener("click", async function() {
 
 
 
+<script>
+// Birthday finale: starts automatically when the existing cake-cut script reveals #cakeCelebration.
+(function () {
+    const section = document.getElementById('birthday-cake');
+    const celebration = document.getElementById('cakeCelebration');
+    if (!section || !celebration) return;
+
+    let partyPlayed = false;
+
+    function launchBirthdayParty() {
+        if (partyPlayed || !celebration.classList.contains('show')) return;
+        partyPlayed = true;
+        section.classList.add('party-started');
+
+        const effects = document.createElement('div');
+        effects.className = 'party-effects';
+        effects.setAttribute('aria-hidden', 'true');
+        section.appendChild(effects);
+
+        const balloonColors = ['#ff8fb8', '#ffd166', '#c9a0ff', '#ffb3c7', '#fff0a8', '#f7a6d2', '#a9d9ff', '#ffc1a6'];
+        for (let i = 0; i < 12; i++) {
+            const balloon = document.createElement('span');
+            balloon.className = 'party-balloon';
+            balloon.style.setProperty('--x', (4 + (i * 8.1) % 92) + '%');
+            balloon.style.setProperty('--balloon-color', balloonColors[i % balloonColors.length]);
+            balloon.style.setProperty('--duration', (7 + (i % 4) * 1.1) + 's');
+            balloon.style.setProperty('--delay', (i * 0.22) + 's');
+            effects.appendChild(balloon);
+        }
+
+        const confettiColors = ['#ff77a8', '#ffd166', '#c7a1ff', '#fff1a8', '#ff9d8f', '#a9d9ff'];
+        for (let i = 0; i < 90; i++) {
+            const piece = document.createElement('span');
+            piece.className = 'party-confetti';
+            piece.style.setProperty('--x', Math.random() * 100 + '%');
+            piece.style.setProperty('--size', (5 + Math.random() * 6) + 'px');
+            piece.style.setProperty('--confetti-color', confettiColors[i % confettiColors.length]);
+            piece.style.setProperty('--duration', (3.4 + Math.random() * 3) + 's');
+            piece.style.setProperty('--delay', (Math.random() * 1.8) + 's');
+            piece.style.setProperty('--drift', (Math.random() * 150 - 75) + 'px');
+            effects.appendChild(piece);
+        }
+
+        for (let i = 0; i < 22; i++) {
+            const sparkle = document.createElement('span');
+            sparkle.className = 'party-sparkle';
+            sparkle.textContent = ['✦', '✨', '♡', '✧'][i % 4];
+            sparkle.style.setProperty('--x', (5 + Math.random() * 90) + '%');
+            sparkle.style.setProperty('--y', (8 + Math.random() * 78) + '%');
+            sparkle.style.setProperty('--size', (15 + Math.random() * 17) + 'px');
+            sparkle.style.setProperty('--delay', (Math.random() * 1.2) + 's');
+            effects.appendChild(sparkle);
+        }
+
+        // Keep the finale tidy after the one-time celebration finishes.
+        window.setTimeout(() => effects.remove(), 12000);
+    }
+
+    const observer = new MutationObserver(launchBirthdayParty);
+    observer.observe(celebration, { attributes: true, attributeFilter: ['class'] });
+    launchBirthdayParty();
+})();
+</script>
 
 </body>
 </html>
