@@ -186,7 +186,13 @@ body {
     justify-content: center;
     align-items: center;
     border: 2px solid rgba(255,255,255,0.8);
-    background: rgba(255,255,255,0.65);
+    background:
+        linear-gradient(
+            rgba(255, 235, 240, 0.35),
+            rgba(255, 235, 240, 0.35)
+        ),
+        url("../photos/welcome-sunflower-tulips.png")
+        center center / cover no-repeat;
     backdrop-filter: blur(12px);
 }
 
