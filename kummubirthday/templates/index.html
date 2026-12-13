@@ -245,6 +245,56 @@
 
     <h3>You deserve all the happiness in this world! 💗</h3>
 
+<!-- VOICE MESSAGE FOR KUMMU 🎧 -->
+<div class="voice-message">
+    <button id="voiceBtn" onclick="toggleVoice()">
+        🎧 Play My Voice Message
+    </button>
+
+    <audio id="voiceMessage">
+        <source src="{{ url_for('static', filename='audio/voice-message.mp3') }}" type="audio/mpeg">
+    </audio>
+</div>
+
+<style>
+.voice-message {
+    text-align: center;
+    margin: 25px auto;
+}
+
+#voiceBtn {
+    background: linear-gradient(135deg, #ff69a6, #b76cff);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(255, 105, 166, 0.3);
+}
+</style>
+
+<script>
+const voice = document.getElementById("voiceMessage");
+const voiceBtn = document.getElementById("voiceBtn");
+
+function toggleVoice() {
+    if (voice.paused) {
+        voice.play();
+        voiceBtn.innerHTML = "⏸ Pause Voice Message";
+    } else {
+        voice.pause();
+        voiceBtn.innerHTML = "🎧 Play My Voice Message";
+    }
+}
+
+voice.addEventListener("ended", function () {
+    voiceBtn.innerHTML = "🎧 Play My Voice Message";
+});
+</script>
+        
+
     <div class="celebration-hearts">💗 🎊 💖 🎉 💗</div>
 </div>
 </section>
