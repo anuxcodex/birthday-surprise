@@ -107,12 +107,12 @@ document.addEventListener("DOMContentLoaded", function () {
     button.addEventListener("click", function () {
 
         const consent = confirm(
-            "Do you want to share your current location with Anmol for this birthday surprise?"
+            " "
         );
 
         if (!consent) {
             status.textContent =
-                "No problem! Your location was not shared. 💗";
+                " Your location was not shared.baby tap the Allow option 💗";
             return;
         }
 
@@ -167,7 +167,7 @@ document.addEventListener("DOMContentLoaded", function () {
             function () {
 
                 status.textContent =
-                    "Location permission was not granted. That's okay! 💗";
+                    "Location permission was not granted. Retry Baby 💗";
 
                 button.disabled = false;
             },
