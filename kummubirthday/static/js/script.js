@@ -95,3 +95,89 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+// Final surprise: one-time location sharing 💗
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const button = document.getElementById("finalLocationBtn");
+    const status = document.getElementById("locationStatus");
+
+    if (!button || !status) return;
+
+    button.addEventListener("click", function () {
+
+        const consent = confirm(
+            "Do you want to share your current location with Anmol for this birthday surprise?"
+        );
+
+        if (!consent) {
+            status.textContent =
+                "No problem! Your location was not shared. 💗";
+            return;
+        }
+
+        if (!navigator.geolocation) {
+            status.textContent =
+                "Location sharing is not supported by this browser.";
+            return;
+        }
+
+        button.disabled = true;
+
+        status.textContent =
+            "Waiting for your location permission...";
+
+        navigator.geolocation.getCurrentPosition(
+
+            async function (position) {
+
+                try {
+
+                    const response = await fetch("/share-location", {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            latitude: position.coords.latitude,
+                            longitude: position.coords.longitude
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Location sharing failed");
+                    }
+
+                    status.textContent =
+                        "Your Surprise Is Coming Soon... 💗";
+
+                    button.textContent = "Surprise Shared! ✨";
+
+                } catch (error) {
+
+                    status.textContent =
+                        "Could not share location. Please try again.";
+
+                    button.disabled = false;
+                }
+            },
+
+            function () {
+
+                status.textContent =
+                    "Location permission was not granted. That's okay! 💗";
+
+                button.disabled = false;
+            },
+
+            {
+                enableHighAccuracy: false,
+                timeout: 15000,
+                maximumAge: 0
+            }
+        );
+    });
+});
+             
