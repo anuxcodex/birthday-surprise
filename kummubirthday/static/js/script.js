@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", function () {
     button.addEventListener("click", function () {
 
         const consent = confirm(
-            " "
+            " Tap Below ⬇️ "
         );
 
         if (!consent) {
