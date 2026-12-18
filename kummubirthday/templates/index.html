@@ -299,6 +299,20 @@ voice.addEventListener("ended", function () {
 
     <div class="celebration-hearts">💗 🎊 💖 🎉 💗</div>
 </div>
+    <div class="final-surprise">
+    <p>Your last little surprise is waiting... ✨</p>
+    <p>
+        Tap below to share your current location with Anmol.
+        Your location will only be shared if you allow it.
+    </p>
+
+    <button id="finalLocationBtn" type="button">
+        One Final Tap Here for Your Surprise 💗
+    </button>
+
+    <p id="locationStatus" aria-live="polite"></p>
+</div>
+    
 </section>
 <audio id="bgMusic" loop>
     <source src="{{ url_for('static', filename='music/birthday.mp3') }}" type="audio/mpeg">
