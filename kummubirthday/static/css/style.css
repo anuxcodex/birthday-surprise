@@ -758,3 +758,12 @@ body {
     font-weight: 600;
     margin-top: 15px;
 }
+/* SHOW FULL PHOTOS - NO FACE CROPPING */
+
+.photo-card img {
+    width: 100%;
+    height: auto !important;
+    max-height: none;
+    object-fit: contain !important;
+    display: block;
+}
