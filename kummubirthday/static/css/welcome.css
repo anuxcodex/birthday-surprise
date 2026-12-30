@@ -554,3 +554,51 @@ body {
         background-position: center center;
     }
 }
+
+
+/* BACKGROUND CLOUD LAYER */
+.cloud-one,
+.cloud-two,
+.cloud-three {
+    z-index: 1;
+    opacity: 0.48;
+    filter: blur(24px);
+}
+
+/* KUMKUM stays between cloud layers */
+.cloud-name {
+    z-index: 2;
+}
+
+/* FOREGROUND CLOUD LAYER */
+.front-cloud {
+    z-index: 3;
+    opacity: 0.55;
+    filter: blur(18px);
+    width: 340px;
+    height: 85px;
+}
+
+.cloud-four {
+    top: 35%;
+    animation: frontCloudMove 38s linear infinite;
+}
+
+.cloud-five {
+    top: 49%;
+    animation: frontCloudMove 48s linear infinite 8s;
+}
+
+@keyframes frontCloudMove {
+    from {
+        transform: translateX(-400px) scale(1);
+    }
+    to {
+        transform: translateX(calc(100vw + 400px)) scale(1.25);
+    }
+}
+
+/* Welcome text above the clouds */
+.welcome-content {
+    z-index: 5;
+}
