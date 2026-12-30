@@ -1,49 +1,356 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { width: 100%; min-height: 100%; }
-body { font-family: Georgia, "Times New Roman", serif; }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: Georgia, serif;
+}
 
 .welcome-screen {
-  position: relative; display: flex; align-items: center; justify-content: center;
-  min-height: 100vh; min-height: 100svh; width: 100%; overflow: hidden; isolation: isolate;
-  /* Place the realistic mountain photo at static/images/himalaya.jpg */
-  background:
-    linear-gradient(180deg, rgba(117,139,180,.16), rgba(110,91,133,.28)),
-    url("../images/himalaya.jpg") center center / cover no-repeat,
-    linear-gradient(145deg, #9eb8d5 0%, #d9bfd1 52%, #f3d2d5 100%);
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+
+    /* REAL HIMALAYAN BACKGROUND */
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 177, 202, 0.18),
+            rgba(90, 119, 171, 0.10)
+        ),
+        url("../images/himalaya.jpg") center center / cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
-.scenery-overlay {
-  position: absolute; inset: 0; z-index: 0;
-  background: linear-gradient(180deg, rgba(104,127,166,.10), rgba(89,79,122,.28)),
-              radial-gradient(ellipse at 50% 35%, rgba(255,229,226,.16), transparent 58%);
+
+/* Golden sunlight */
+
+.sun {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #fff9d6 0%,
+        #ffe3a0 25%,
+        rgba(255, 184, 113, 0.3) 60%,
+        transparent 75%
+    );
+
+    top: 23%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: sunPulse 5s ease-in-out infinite;
 }
+
+.sun-glow {
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at 50% 35%,
+        rgba(255, 198, 137, 0.35),
+        transparent 55%
+    );
+
+    animation: glowPulse 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes sunPulse {
+    0%, 100% {
+        opacity: 0.7;
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.15);
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Moving clouds */
+
+.cloud {
+    position: absolute;
+    width: 260px;
+    height: 75px;
+
+    background: rgba(255, 244, 247, 0.62);
+    border-radius: 100px;
+    filter: blur(22px);
+
+    pointer-events: none;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 120px;
+    height: 100px;
+    top: -35px;
+    left: 35px;
+}
+
+.cloud::after {
+    width: 140px;
+    height: 110px;
+    top: -45px;
+    right: 25px;
+}
+
+.cloud-one {
+    top: 24%;
+    left: -300px;
+    animation: moveCloud 32s linear infinite;
+}
+
+.cloud-two {
+    top: 40%;
+    left: -300px;
+    opacity: 0.6;
+    transform: scale(1.4);
+    animation: moveCloud 45s linear infinite 5s;
+}
+
+.cloud-three {
+    top: 15%;
+    left: -300px;
+    opacity: 0.5;
+    transform: scale(0.8);
+    animation: moveCloud 38s linear infinite 12s;
+}
+
+.cloud-four {
+    top: 56%;
+    left: -300px;
+    opacity: 0.55;
+    transform: scale(1.2);
+    animation: moveCloud 50s linear infinite 8s;
+}
+
+.cloud-five {
+    top: 32%;
+    left: -300px;
+    opacity: 0.45;
+    animation: moveCloud 42s linear infinite 18s;
+}
+
+@keyframes moveCloud {
+    from { left: -320px; }
+    to { left: 120%; }
+}
+
+/* KUMKUM cloud glow */
+
+.cloud-name {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    z-index: 2;
+
+    animation: nameFloat 5s ease-in-out infinite;
+}
+
+.cloud-name span {
+    font-size: clamp(38px, 8vw, 85px);
+    font-weight: bold;
+    letter-spacing: 15px;
+
+    color: #fff9e8;
+
+    text-shadow:
+        0 0 8px white,
+        0 0 20px #ffe5b0,
+        0 0 40px #ffc9a3,
+        0 0 75px #fff0ce;
+
+    animation: nameGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes nameFloat {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -12px); }
+}
+
+@keyframes nameGlow {
+    from { opacity: 0.75; }
+    to { opacity: 1; }
+}
+
+/* Floating welcome content */
+
 .welcome-content {
-  position: relative; z-index: 1; width: min(90%, 620px); padding: 30px 18px;
-  text-align: center; color: #fff; text-shadow: 0 2px 18px rgba(37,48,78,.52);
-  animation: welcomeAppear 1.8s ease both;
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    color: white;
+    padding: 20px;
+    margin-top: 130px;
+
+    animation: contentAppear 2.5s ease forwards;
 }
-.top-line { margin-bottom: 22px; font: 11px/1.5 Arial,sans-serif; letter-spacing: 4px; }
-.welcome-content h1 { margin-bottom: 10px; font-size: clamp(43px,9vw,76px); font-weight: 400; font-style: italic; }
-.welcome-content h2 { margin-bottom: 24px; font: 300 clamp(22px,5vw,35px)/1.3 Arial,sans-serif; letter-spacing: 5px; }
-.message { max-width: 430px; margin: 0 auto; font: 15px/1.9 Arial,sans-serif; }
+
+@keyframes contentAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.small-text {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+    text-shadow: 0 2px 10px #333;
+}
+
+.welcome-content h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: normal;
+    text-shadow: 0 3px 20px #443b50;
+}
+
+.welcome-content h1 span {
+    color: #ffd9e7;
+}
+
+.welcome-content h2 {
+    font-size: clamp(23px, 4vw, 36px);
+    font-weight: normal;
+    font-style: italic;
+    margin-top: 12px;
+    color: #fff0dc;
+    text-shadow: 0 2px 15px #453c52;
+}
+
+.message {
+    max-width: 430px;
+    margin: 20px auto 28px;
+    line-height: 1.8;
+    font-size: 15px;
+    text-shadow: 0 2px 10px #333;
+}
+
+/* Enter button */
+
 .enter-button {
-  display: inline-block; margin-top: 34px; padding: 15px 28px; border: 1px solid rgba(255,255,255,.8);
-  border-radius: 40px; background: rgba(255,239,247,.95); color: #936687; text-decoration: none;
-  font: 600 14px Arial,sans-serif; text-shadow: none; box-shadow: 0 8px 30px rgba(40,50,80,.22);
-  transition: transform .25s ease, background .25s ease;
+    display: inline-block;
+    padding: 15px 28px;
+    border-radius: 50px;
+
+    color: #80566b;
+    background: rgba(255, 245, 248, 0.88);
+
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    box-shadow: 0 5px 25px rgba(255, 210, 224, 0.5);
+
+    transition: 0.3s;
+    animation: buttonFloat 3s ease-in-out infinite;
 }
-.enter-button:hover { transform: translateY(-3px); background: #fff; }
-.footer-text { margin-top: 32px; font: 12px Arial,sans-serif; letter-spacing: 1px; }
+
+.enter-button:hover {
+    transform: scale(1.07);
+    background: white;
+    box-shadow: 0 0 30px #ffe4ef;
+}
+
+@keyframes buttonFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -7px; }
+}
+
+.footer-text {
+    margin-top: 24px;
+    font-size: 12px;
+    text-shadow: 0 2px 8px #333;
+}
+
+/* Music button */
+
 .music-button {
-  position: absolute; z-index: 2; right: 18px; bottom: 20px; padding: 11px 17px;
-  border: 1px solid rgba(255,255,255,.9); border-radius: 30px;
-  background: rgba(255,239,247,.94); color: #936687; font: 13px Arial,sans-serif; cursor: pointer;
+    position: absolute;
+    bottom: 22px;
+    right: 20px;
+    z-index: 10;
+
+    padding: 12px 18px;
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 30px;
+
+    color: white;
+    background: rgba(100, 75, 100, 0.4);
+    backdrop-filter: blur(10px);
+
+    cursor: pointer;
 }
-@keyframes welcomeAppear { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Mobile */
+
 @media (max-width: 600px) {
-  .welcome-screen { background-position: center; }
-  .top-line { font-size: 9px; letter-spacing: 2.5px; }
-  .message { max-width: 320px; font-size: 13px; }
-  .enter-button { padding: 14px 22px; font-size: 13px; }
-  .music-button { right: 12px; bottom: 12px; }
+
+    .welcome-screen {
+        background-position: center center;
+    }
+
+    .cloud-name {
+        top: 19%;
+    }
+
+    .cloud-name span {
+        letter-spacing: 7px;
+    }
+
+    .welcome-content {
+        margin-top: 110px;
+    }
+
+    .message {
+        font-size: 13px;
+        max-width: 300px;
+    }
+
+    .music-button {
+        bottom: 15px;
+        right: 50%;
+        transform: translateX(50%);
+        white-space: nowrap;
+    }
 }
-@media (prefers-reduced-motion: reduce) { .welcome-content { animation: none; } .enter-button { transition: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
