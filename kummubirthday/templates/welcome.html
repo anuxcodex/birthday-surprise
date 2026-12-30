@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little World For Kumkum ♡</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/welcome.css') }}">
+</head>
+<body>
+  <main class="welcome-screen">
+    <div class="scenery-overlay"></div>
+    <section class="welcome-content">
+      <p class="top-line">A LITTLE WORLD, MADE JUST FOR YOU</p>
+      <h1>Hey Kumkum ♡</h1>
+      <h2>You're Special</h2>
+      <p class="message">Somewhere between the mountains and clouds, there's a little surprise waiting for you...</p>
+      <a href="/birthday" class="enter-button" id="enterButton">Enter Your Little World ♡</a>
+      <p class="footer-text">Made with love, just for you 💗</p>
+    </section>
+    <button id="welcomeMusicButton" class="music-button" type="button">♫ Play Welcome Music</button>
+    <audio id="welcomeMusic" loop preload="none">
+      <source src="{{ url_for('static', filename='music/welcome.mp3') }}" type="audio/mpeg">
+    </audio>
+  </main>
+  <script src="{{ url_for('static', filename='js/welcome.js') }}"></script>
+</body>
+</html>
