@@ -90,5 +90,13 @@
 
     <script src="{{ url_for('static', filename='js/dream.js') }}"></script>
 
+    <audio id="bgMusic" loop>
+    <source src="{{ url_for('static', filename='music/birthday.mp3') }}" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" type="button">🔇 Music OFF</button>
+
+<script src="{{ url_for('static', filename='js/music-persist.js') }}"></script>
+
 </body>
 </html>
