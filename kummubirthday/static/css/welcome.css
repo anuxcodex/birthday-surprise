@@ -592,3 +592,109 @@ body {
 .welcome-content {
     z-index: 5;
 }
+
+
+/* ===== CINEMATIC HIMALAYAN MOUNTAINS ===== */
+
+/* Soft golden light over mountain peaks */
+.welcome-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent 30%,
+            rgba(255, 202, 159, 0.12) 55%,
+            rgba(255, 225, 210, 0.08) 75%,
+            transparent
+        );
+
+    animation: mountainLight 8s ease-in-out infinite alternate;
+}
+
+@keyframes mountainLight {
+    from {
+        opacity: 0.35;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Moving mist across the mountain valley */
+.welcome-screen::after {
+    content: "";
+    position: absolute;
+
+    left: -30%;
+    bottom: 12%;
+
+    width: 160%;
+    height: 28%;
+
+    pointer-events: none;
+    z-index: 2;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(255, 240, 239, 0.35),
+            rgba(230, 225, 238, 0.18) 45%,
+            transparent 75%
+        );
+
+    filter: blur(28px);
+
+    animation: valleyMist 24s ease-in-out infinite alternate;
+}
+
+@keyframes valleyMist {
+    0% {
+        transform: translateX(-8%) translateY(0);
+        opacity: 0.35;
+    }
+    50% {
+        transform: translateX(4%) translateY(-10px);
+        opacity: 0.75;
+    }
+    100% {
+        transform: translateX(10%) translateY(5px);
+        opacity: 0.45;
+    }
+}
+
+/* Subtle atmospheric depth */
+.welcome-screen {
+    background-color: #8c8298;
+}
+
+.welcome-screen .cloud-one,
+.welcome-screen .cloud-two,
+.welcome-screen .cloud-three {
+    mix-blend-mode: screen;
+}
+
+/* Gentle scene breathing effect */
+.welcome-screen {
+    animation: sceneBreath 18s ease-in-out infinite alternate;
+}
+
+@keyframes sceneBreath {
+    from {
+        background-position: 49% center;
+    }
+    to {
+        background-position: 51% center;
+    }
+}
+
+/* Keep foreground content above mountain effects */
+.welcome-content,
+.cloud-name,
+.music-button {
+    z-index: 5;
+}
