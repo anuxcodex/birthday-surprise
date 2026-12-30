@@ -16,6 +16,11 @@ shared_location = None
 
 @app.route("/")
 def home():
+    return render_template("welcome.html")
+
+
+@app.route("/birthday")
+def birthday():
     return render_template("index.html")
 
 @app.route("/dream")
