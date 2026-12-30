@@ -1,0 +1,204 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(circle at 10% 15%, #ffe0eb 0, transparent 30%),
+        radial-gradient(circle at 90% 80%, #ffdce8 0, transparent 30%),
+        linear-gradient(135deg, #fff8fa, #ffeef4, #fff7f9);
+    color: #81465c;
+    overflow-x: hidden;
+}
+
+.dream-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 25px 18px 60px;
+    text-align: center;
+    position: relative;
+}
+
+.back-home {
+    display: inline-block;
+    position: absolute;
+    top: 22px;
+    left: 25px;
+    padding: 10px 18px;
+    color: #c34e7a;
+    text-decoration: none;
+    background: #ffffffc9;
+    border: 1px solid #f4c6d6;
+    border-radius: 25px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    background: #ffe0eb;
+    transform: translateY(-2px);
+}
+
+.dream-header {
+    margin: 75px auto 45px;
+    max-width: 650px;
+}
+
+.dream-header span {
+    color: #c45a80;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.dream-header h1 {
+    margin: 12px 0;
+    color: #d65386;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(45px, 8vw, 75px);
+    font-weight: 700;
+}
+
+.dream-header p {
+    color: #a16a7e;
+    font-size: 14px;
+}
+
+.scratch-section {
+    max-width: 600px;
+    margin: auto;
+}
+
+.scratch-section h2 {
+    color: #c34e7a;
+    font-family: 'Dancing Script', cursive;
+    font-size: 37px;
+    margin-bottom: 8px;
+}
+
+.scratch-section > p {
+    font-size: 13px;
+    color: #a87989;
+    margin-bottom: 25px;
+}
+
+.scratch-frame {
+    position: relative;
+    width: min(100%, 420px);
+    height: 440px;
+    margin: auto;
+    padding: 12px 12px 35px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 12px 35px rgba(160, 80, 110, 0.19);
+    transform: rotate(-1deg);
+}
+
+.scratch-frame img,
+.scratch-frame canvas {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+    height: calc(100% - 47px);
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.scratch-frame canvas {
+    z-index: 2;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.scratch-hint {
+    margin: 25px auto 45px;
+    color: #c34e7a;
+    font-size: 13px;
+    animation: hintPulse 2s infinite;
+}
+
+@keyframes hintPulse {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.dream-story {
+    max-width: 760px;
+    margin: 50px auto 0;
+    padding: 35px 30px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid #f5d0dd;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(180, 100, 130, 0.10);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(25px);
+    transition: 0.8s ease;
+}
+
+.dream-story.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dream-story h2 {
+    color: #d65386;
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.dream-story p {
+    color: #805568;
+    font-size: 14px;
+    line-height: 2;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.story-footer {
+    margin-top: 30px;
+    color: #d65386;
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+}
+
+@media (max-width: 500px) {
+    .dream-page {
+        padding: 20px 14px 45px;
+    }
+
+    .back-home {
+        position: relative;
+        top: auto;
+        left: auto;
+        margin-bottom: 15px;
+    }
+
+    .dream-header {
+        margin-top: 30px;
+    }
+
+    .scratch-frame {
+        height: 370px;
+    }
+
+    .dream-story {
+        padding: 25px 19px;
+    }
+
+    .dream-story p {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+}
