@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Little Dream ♡</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dream.css') }}">
+</head>
+
+<body>
+
+    <div class="dream-page">
+
+        <a href="/" class="back-home">♡ Back to Home</a>
+
+        <header class="dream-header">
+            <span>🌷 A LITTLE SURPRISE FOR YOU 🌷</span>
+            <h1>Our Little Dream ♡</h1>
+            <p>Some dreams are too beautiful to be left hidden...</p>
+        </header>
+
+        <section class="scratch-section">
+
+            <h2>Scratch Our Dream ✨</h2>
+            <p>Move your finger over the picture to reveal it.</p>
+
+            <div class="scratch-frame">
+
+                <img
+                    id="dreamPhoto"
+                    src="{{ url_for('static', filename='photos/dream-photo.jpg') }}"
+                    alt="Our Dream Picture"
+                >
+
+                <canvas id="scratchCanvas"></canvas>
+
+            </div>
+
+            <p class="scratch-hint" id="scratchHint">
+                ♡ Scratch gently to reveal our picture ♡
+            </p>
+
+        </section>
+
+        <section class="dream-story" id="dreamStory">
+
+            <h2>Our Story, Our Dream ❤️</h2>
+
+            <p>
+                Kumkum, humari journey kabhi itni easy nahi rahi.
+                Kabhi misunderstandings hui, kabhi chhoti-chhoti baaton
+                par arguments, kabhi ek dusre ko samajhne mein time laga
+                aur kabhi situations ne humein thoda difficult feel
+                karwaya. Lekin in sabke beech humne bahut kuch seekha
+                bhi hai. Shayad hum perfect nahi hain, par humari story
+                apne aap mein special hai. ❤️
+            </p>
+
+            <p>
+                Mujhe pata hai aage bhi sab kuch hamesha perfect nahi
+                hone wala. Kabhi problems aayengi, kabhi differences
+                honge aur kabhi ek dusre ko samajhna mushkil bhi ho
+                sakta hai. Lekin Kumkum, meri bas itni si wish hai ki
+                hum kabhi problems ko ek dusre se bada na hone dein.
+                Jab bhi kuch galat ho, toh baat karke solve karein,
+                ek dusre ki feelings samjhein aur apni mistakes accept
+                karna bhi seekhein.
+            </p>
+
+            <p>
+                Aur haan Kumkum, main chahta hoon ki hum aage bhi isi
+                tarah ek dusre ke saath grow karein. Na har din perfect
+                hona zaroori hai, na har moment beautiful. Bas respect,
+                trust, understanding aur dono taraf se efforts kabhi
+                kam na hon. Ek din iss picture mein jo dream hum dekh
+                rahe hain, use reality banta hua dekhna hai.
+                Hopefully, together. ♡
+            </p>
+
+            <div class="story-footer">
+                Together... Always ♡
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dream.js') }}"></script>
+
+</body>
+</html>
