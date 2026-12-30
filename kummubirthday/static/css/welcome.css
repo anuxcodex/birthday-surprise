@@ -1,369 +1,49 @@
 
+/* ==========================================
+   KUMKUM - CINEMATIC HIMALAYAN WELCOME PAGE
+   Complete CSS Replacement
+========================================== */
+
+/* ---------- RESET ---------- */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html,
 body {
+    width: 100%;
+    min-height: 100%;
     overflow: hidden;
-    font-family: Georgia, serif;
 }
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #252b42;
+}
+
+/* ---------- MAIN SCENE ---------- */
 
 .welcome-screen {
     position: relative;
     width: 100%;
     height: 100vh;
     height: 100svh;
+    min-height: 550px;
     overflow: hidden;
+    isolation: isolate;
 
-    background:
-        linear-gradient(
-            180deg,
-            rgba(255, 177, 202, 0.18),
-            rgba(90, 119, 171, 0.10)
-        ),
-        url("../images/himalaya.jpg") center center / cover no-repeat;
+    background-color: #77758b;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Golden sunlight */
-
-.sun {
-    position: absolute;
-    width: 170px;
-    height: 170px;
-    border-radius: 50%;
-
-    background: radial-gradient(
-        circle,
-        #fff9d6 0%,
-        #ffe3a0 25%,
-        rgba(255, 184, 113, 0.3) 60%,
-        transparent 75%
-    );
-
-    top: 23%;
-    left: 50%;
-    transform: translateX(-50%);
-    animation: sunPulse 5s ease-in-out infinite;
-}
-
-.sun-glow {
-    position: absolute;
-    inset: 0;
-
-    background: radial-gradient(
-        ellipse at 50% 35%,
-        rgba(255, 198, 137, 0.35),
-        transparent 55%
-    );
-
-    animation: glowPulse 6s ease-in-out infinite;
-    pointer-events: none;
-}
-
-@keyframes sunPulse {
-    0%, 100% {
-        opacity: 0.7;
-        transform: translateX(-50%) scale(1);
-    }
-    50% {
-        opacity: 1;
-        transform: translateX(-50%) scale(1.15);
-    }
-}
-
-@keyframes glowPulse {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
-}
-
-/* Moving clouds */
-
-.cloud {
-    position: absolute;
-    width: 260px;
-    height: 75px;
-
-    background: rgba(255, 244, 247, 0.62);
-    border-radius: 100px;
-    filter: blur(22px);
-
-    pointer-events: none;
-}
-
-.cloud::before,
-.cloud::after {
-    content: "";
-    position: absolute;
-    background: inherit;
-    border-radius: 50%;
-}
-
-.cloud::before {
-    width: 120px;
-    height: 100px;
-    top: -35px;
-    left: 35px;
-}
-
-.cloud::after {
-    width: 140px;
-    height: 110px;
-    top: -45px;
-    right: 25px;
-}
-
-.cloud-one {
-    top: 24%;
-    left: -300px;
-    animation: moveCloud 32s linear infinite;
-}
-
-.cloud-two {
-    top: 40%;
-    left: -300px;
-    opacity: 0.6;
-    transform: scale(1.4);
-    animation: moveCloud 45s linear infinite 5s;
-}
-
-.cloud-three {
-    top: 15%;
-    left: -300px;
-    opacity: 0.5;
-    transform: scale(0.8);
-    animation: moveCloud 38s linear infinite 12s;
-}
-
-.cloud-four {
-    top: 56%;
-    left: -300px;
-    opacity: 0.55;
-    transform: scale(1.2);
-    animation: moveCloud 50s linear infinite 8s;
-}
-
-.cloud-five {
-    top: 32%;
-    left: -300px;
-    opacity: 0.45;
-    animation: moveCloud 42s linear infinite 18s;
-}
-
-@keyframes moveCloud {
-    from { left: -320px; }
-    to { left: 120%; }
-}
-
-/* KUMKUM cloud glow */
-
-.cloud-name {
-    position: absolute;
-    top: 20%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    text-align: center;
-    z-index: 2;
-
-    animation: nameFloat 5s ease-in-out infinite;
-}
-
-.cloud-name span {
-    font-size: clamp(38px, 8vw, 85px);
-    font-weight: bold;
-    letter-spacing: 15px;
-
-    color: #fff9e8;
-
-    text-shadow:
-        0 0 8px white,
-        0 0 20px #ffe5b0,
-        0 0 40px #ffc9a3,
-        0 0 75px #fff0ce;
-
-    animation: nameGlow 4s ease-in-out infinite alternate;
-}
-
-@keyframes nameFloat {
-    0%, 100% { transform: translate(-50%, 0); }
-    50% { transform: translate(-50%, -12px); }
-}
-
-@keyframes nameGlow {
-    from { opacity: 0.75; }
-    to { opacity: 1; }
-}
-
-/* Floating welcome content */
-
-.welcome-content {
-    position: relative;
-    z-index: 5;
-    text-align: center;
-    color: white;
-    padding: 20px;
-    margin-top: 130px;
-
-    animation: contentAppear 2.5s ease forwards;
-}
-
-@keyframes contentAppear {
-    from {
-        opacity: 0;
-        transform: translateY(35px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.small-text {
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-bottom: 18px;
-    text-shadow: 0 2px 10px #333;
-}
-
-.welcome-content h1 {
-    font-size: clamp(35px, 7vw, 65px);
-    font-weight: normal;
-    text-shadow: 0 3px 20px #443b50;
-}
-
-.welcome-content h1 span {
-    color: #ffd9e7;
-}
-
-.welcome-content h2 {
-    font-size: clamp(23px, 4vw, 36px);
-    font-weight: normal;
-    font-style: italic;
-    margin-top: 12px;
-    color: #fff0dc;
-    text-shadow: 0 2px 15px #453c52;
-}
-
-.message {
-    max-width: 430px;
-    margin: 20px auto 28px;
-    line-height: 1.8;
-    font-size: 15px;
-    text-shadow: 0 2px 10px #333;
-}
-
-/* Enter button */
-
-.enter-button {
-    display: inline-block;
-    padding: 15px 28px;
-    border-radius: 50px;
-
-    color: #80566b;
-    background: rgba(255, 245, 248, 0.88);
-
-    text-decoration: none;
-    font-size: 14px;
-    letter-spacing: 1px;
-
-    box-shadow: 0 5px 25px rgba(255, 210, 224, 0.5);
-
-    transition: 0.3s;
-    animation: buttonFloat 3s ease-in-out infinite;
-}
-
-.enter-button:hover {
-    transform: scale(1.07);
-    background: white;
-    box-shadow: 0 0 30px #ffe4ef;
-}
-
-@keyframes buttonFloat {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -7px; }
-}
-
-.footer-text {
-    margin-top: 24px;
-    font-size: 12px;
-    text-shadow: 0 2px 8px #333;
-}
-
-/* Music button */
-
-.music-button {
-    position: absolute;
-    bottom: 22px;
-    right: 20px;
-    z-index: 10;
-
-    padding: 12px 18px;
-    border: 1px solid rgba(255,255,255,0.6);
-    border-radius: 30px;
-
-    color: white;
-    background: rgba(100, 75, 100, 0.4);
-    backdrop-filter: blur(10px);
-
-    cursor: pointer;
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-
-    .welcome-screen {
-        background-position: center center;
-    }
-
-    .cloud-name {
-        top: 19%;
-    }
-
-    .cloud-name span {
-        letter-spacing: 7px;
-    }
-
-    .welcome-content {
-        margin-top: 110px;
-    }
-
-    .message {
-        font-size: 13px;
-        max-width: 300px;
-    }
-
-    .music-button {
-        bottom: 15px;
-        right: 50%;
-        transform: translateX(50%);
-        white-space: nowrap;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-    }
-}
-
-
-/* ===== CINEMATIC HIMALAYAN INTRO ===== */
-
-/* Background: no excessive zoom, original quality preserved */
-.welcome-screen {
+    /* Himalayan background image */
     background-image:
         linear-gradient(
             180deg,
-            rgba(255, 190, 210, 0.08),
-            rgba(20, 35, 55, 0.18)
+            rgba(30, 32, 65, 0.08) 0%,
+            rgba(255, 171, 168, 0.08) 45%,
+            rgba(28, 35, 52, 0.18) 100%
         ),
         url("../images/himalaya.jpg");
 
@@ -371,232 +51,25 @@ body {
     background-position: center center;
     background-repeat: no-repeat;
 
-    animation: none;
+    animation: sceneAtmosphere 18s ease-in-out infinite alternate;
 }
 
-/* Golden sunrise over mountains */
-.sun-glow {
-    background:
-        radial-gradient(
-            ellipse at 52% 52%,
-            rgba(255, 205, 145, 0.38),
-            rgba(255, 190, 160, 0.12) 30%,
-            transparent 65%
-        );
-
-    animation: sunlight 7s ease-in-out infinite alternate;
-}
-
-@keyframes sunlight {
-    from { opacity: 0.45; }
-    to { opacity: 1; }
-}
-
-/* Soft moving mountain mist */
-.welcome-screen::after {
-    content: "";
-    position: absolute;
-    left: -20%;
-    bottom: 20%;
-    width: 140%;
-    height: 24%;
-    pointer-events: none;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 235, 238, 0.22),
-        rgba(255, 255, 255, 0.35),
-        transparent
-    );
-
-    filter: blur(25px);
-    animation: mountainMist 18s linear infinite;
-}
-
-@keyframes mountainMist {
-    from { transform: translateX(-15%); }
-    to { transform: translateX(15%); }
-}
-
-/* KUMKUM floating in the sky */
-.cloud-name {
-    top: 25%;
-    animation: kumkumEntrance 3s ease-out both,
-               kumkumFloat 6s ease-in-out 3s infinite;
-}
-
-.cloud-name span {
-    font-family: Georgia, serif;
-    font-weight: 400;
-    letter-spacing: 18px;
-    color: rgba(255, 250, 238, 0.96);
-
-    text-shadow:
-        0 0 8px #fff,
-        0 0 22px rgba(255, 226, 188, 0.95),
-        0 0 55px rgba(255, 195, 174, 0.8);
-}
-
-@keyframes kumkumEntrance {
+@keyframes sceneAtmosphere {
     from {
-        opacity: 0;
-        transform: translate(-50%, 45px);
-        filter: blur(15px);
+        background-position: 49% center;
     }
+
     to {
-        opacity: 1;
-        transform: translate(-50%, 0);
-        filter: blur(0);
+        background-position: 51% center;
     }
 }
 
-@keyframes kumkumFloat {
-    0%, 100% {
-        transform: translate(-50%, 0);
-    }
-    50% {
-        transform: translate(-50%, -18px);
-    }
+/* ---------- SKY COLOR GRADING ---------- */
+
+.welcome-screen {
+    background-blend-mode: normal, normal;
 }
 
-/* Welcome text appears one by one */
-.welcome-content {
-    margin-top: 210px;
-}
-
-.small-text,
-.welcome-content h1,
-.welcome-content h2,
-.message,
-.enter-button,
-.footer-text {
-    opacity: 0;
-    animation: textReveal 1.8s ease forwards;
-}
-
-.small-text {
-    animation-delay: 1.5s;
-}
-
-.welcome-content h1 {
-    animation-delay: 2.5s;
-}
-
-.welcome-content h2 {
-    animation-delay: 3.4s;
-}
-
-.message {
-    animation-delay: 4.3s;
-}
-
-.enter-button {
-    animation-delay: 5.2s;
-}
-
-.footer-text {
-    animation-delay: 5.8s;
-}
-
-@keyframes textReveal {
-    0% {
-        opacity: 0;
-        transform: translateY(35px);
-        filter: blur(8px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-    }
-}
-
-/* Floating button */
-.enter-button {
-    animation:
-        textReveal 1.8s ease 5.2s forwards,
-        buttonDream 3s ease-in-out 7s infinite;
-}
-
-@keyframes buttonDream {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -8px; }
-}
-
-/* Mobile adjustments */
-@media (max-width: 600px) {
-    .cloud-name {
-        top: 26%;
-    }
-
-    .cloud-name span {
-        letter-spacing: 9px;
-        font-size: 42px;
-    }
-
-    .welcome-content {
-        margin-top: 190px;
-    }
-
-    .welcome-screen {
-        background-size: cover;
-        background-position: center center;
-    }
-}
-
-
-/* BACKGROUND CLOUD LAYER */
-.cloud-one,
-.cloud-two,
-.cloud-three {
-    z-index: 1;
-    opacity: 0.48;
-    filter: blur(24px);
-}
-
-/* KUMKUM stays between cloud layers */
-.cloud-name {
-    z-index: 2;
-}
-
-/* FOREGROUND CLOUD LAYER */
-.front-cloud {
-    z-index: 3;
-    opacity: 0.55;
-    filter: blur(18px);
-    width: 340px;
-    height: 85px;
-}
-
-.cloud-four {
-    top: 35%;
-    animation: frontCloudMove 38s linear infinite;
-}
-
-.cloud-five {
-    top: 49%;
-    animation: frontCloudMove 48s linear infinite 8s;
-}
-
-@keyframes frontCloudMove {
-    from {
-        transform: translateX(-400px) scale(1);
-    }
-    to {
-        transform: translateX(calc(100vw + 400px)) scale(1.25);
-    }
-}
-
-/* Welcome text above the clouds */
-.welcome-content {
-    z-index: 5;
-}
-
-
-/* ===== CINEMATIC HIMALAYAN MOUNTAINS ===== */
-
-/* Soft golden light over mountain peaks */
 .welcome-screen::before {
     content: "";
     position: absolute;
@@ -607,94 +80,641 @@ body {
     background:
         linear-gradient(
             180deg,
-            transparent 30%,
-            rgba(255, 202, 159, 0.12) 55%,
-            rgba(255, 225, 210, 0.08) 75%,
-            transparent
+            rgba(104, 107, 155, 0.10),
+            transparent 35%,
+            rgba(255, 190, 169, 0.13) 65%,
+            rgba(26, 35, 54, 0.22)
         );
 
-    animation: mountainLight 8s ease-in-out infinite alternate;
+    animation: skyGlow 10s ease-in-out infinite alternate;
 }
 
-@keyframes mountainLight {
+@keyframes skyGlow {
     from {
-        opacity: 0.35;
+        opacity: 0.55;
     }
+
     to {
         opacity: 1;
     }
 }
 
-/* Moving mist across the mountain valley */
+/* ---------- SUN ---------- */
+
+.sun {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    width: 105px;
+    height: 105px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    z-index: 1;
+
+    background: radial-gradient(
+        circle,
+        #fff7df 0%,
+        #ffe5bd 40%,
+        #ffc69d 75%,
+        rgba(255, 193, 160, 0) 100%
+    );
+
+    box-shadow:
+        0 0 35px rgba(255, 218, 174, 0.5),
+        0 0 90px rgba(255, 176, 158, 0.3);
+
+    animation: sunBreathing 9s ease-in-out infinite alternate;
+}
+
+@keyframes sunBreathing {
+    from {
+        opacity: 0.75;
+        filter: blur(1px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(3px);
+    }
+}
+
+/* ---------- SUN GLOW ---------- */
+
+.sun-glow {
+    position: absolute;
+    top: -8%;
+    left: 50%;
+    width: min(750px, 100vw);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 220, 173, 0.28),
+        rgba(255, 185, 175, 0.13) 35%,
+        transparent 70%
+    );
+
+    filter: blur(35px);
+    animation: glowBreathing 10s ease-in-out infinite alternate;
+}
+
+@keyframes glowBreathing {
+    from {
+        opacity: 0.45;
+        scale: 0.95;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1.08;
+    }
+}
+
+/* ---------- SUN RAYS ---------- */
+
+.sun-rays {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75%;
+    z-index: 1;
+    pointer-events: none;
+
+    background: repeating-conic-gradient(
+        from 250deg at 50% 28%,
+        rgba(255, 226, 177, 0.09) 0deg,
+        transparent 6deg,
+        transparent 13deg
+    );
+
+    mask-image: radial-gradient(
+        ellipse at 50% 28%,
+        black,
+        transparent 72%
+    );
+
+    -webkit-mask-image: radial-gradient(
+        ellipse at 50% 28%,
+        black,
+        transparent 72%
+    );
+
+    animation: raysMovement 20s ease-in-out infinite alternate;
+}
+
+@keyframes raysMovement {
+    from {
+        opacity: 0.3;
+        transform: rotate(-2deg);
+    }
+
+    to {
+        opacity: 0.8;
+        transform: rotate(2deg);
+    }
+}
+
+/* ---------- FLOATING CLOUDS ---------- */
+
+.cloud {
+    position: absolute;
+    width: 210px;
+    height: 55px;
+    border-radius: 100px;
+    z-index: 2;
+    pointer-events: none;
+
+    background: rgba(255, 231, 228, 0.28);
+
+    filter: blur(12px);
+    opacity: 0.65;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.cloud::before {
+    width: 90px;
+    height: 90px;
+    left: 35px;
+    bottom: 5px;
+}
+
+.cloud::after {
+    width: 115px;
+    height: 115px;
+    right: 25px;
+    bottom: 0;
+}
+
+.cloud-one {
+    top: 20%;
+    left: -20%;
+    animation: cloudDrift 55s linear infinite;
+}
+
+.cloud-two {
+    top: 34%;
+    left: -25%;
+    transform: scale(0.75);
+    animation: cloudDrift 70s linear infinite;
+    animation-delay: -20s;
+}
+
+.cloud-three {
+    top: 13%;
+    left: -20%;
+    transform: scale(1.1);
+    animation: cloudDrift 65s linear infinite;
+    animation-delay: -35s;
+}
+
+.cloud-four {
+    top: 45%;
+    left: -25%;
+    transform: scale(0.65);
+    animation: cloudDrift 80s linear infinite;
+    animation-delay: -12s;
+}
+
+.cloud-five {
+    top: 27%;
+    left: -25%;
+    transform: scale(0.85);
+    animation: cloudDrift 75s linear infinite;
+    animation-delay: -45s;
+}
+
+@keyframes cloudDrift {
+    from {
+        margin-left: 0;
+    }
+
+    to {
+        margin-left: 150%;
+    }
+}
+
+/* ---------- CLOUD BLENDING ---------- */
+
+.cloud-one,
+.cloud-two,
+.cloud-three,
+.cloud-four,
+.cloud-five {
+    mix-blend-mode: screen;
+}
+
+/* ---------- MOUNTAIN ATMOSPHERE ---------- */
+
 .welcome-screen::after {
     content: "";
     position: absolute;
-
-    left: -30%;
-    bottom: 12%;
-
-    width: 160%;
-    height: 28%;
-
+    left: -20%;
+    bottom: 7%;
+    width: 140%;
+    height: 36%;
+    z-index: 3;
     pointer-events: none;
-    z-index: 2;
 
     background:
         radial-gradient(
-            ellipse,
-            rgba(255, 240, 239, 0.35),
-            rgba(230, 225, 238, 0.18) 45%,
-            transparent 75%
+            ellipse at 25% 55%,
+            rgba(255, 238, 240, 0.28),
+            transparent 62%
+        ),
+        radial-gradient(
+            ellipse at 75% 40%,
+            rgba(220, 226, 246, 0.22),
+            transparent 65%
         );
 
-    filter: blur(28px);
-
-    animation: valleyMist 24s ease-in-out infinite alternate;
+    filter: blur(30px);
+    animation: valleyFog 24s ease-in-out infinite alternate;
 }
 
-@keyframes valleyMist {
+@keyframes valleyFog {
     0% {
-        transform: translateX(-8%) translateY(0);
+        transform: translateX(-5%) translateY(5px);
         opacity: 0.35;
     }
+
     50% {
-        transform: translateX(4%) translateY(-10px);
+        transform: translateX(3%) translateY(-12px);
         opacity: 0.75;
     }
+
     100% {
-        transform: translateX(10%) translateY(5px);
+        transform: translateX(7%) translateY(3px);
         opacity: 0.45;
     }
 }
 
-/* Subtle atmospheric depth */
-.welcome-screen {
-    background-color: #8c8298;
+/* ---------- KUMKUM SKY NAME ---------- */
+
+.cloud-name {
+    position: absolute;
+    top: 16%;
+    left: 50%;
+    width: 100%;
+    transform: translateX(-50%);
+    z-index: 4;
+    text-align: center;
+    pointer-events: none;
 }
 
-.welcome-screen .cloud-one,
-.welcome-screen .cloud-two,
-.welcome-screen .cloud-three {
-    mix-blend-mode: screen;
+.cloud-name span {
+    display: inline-block;
+
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 7vw, 85px);
+    font-weight: 500;
+    letter-spacing: 13px;
+
+    color: rgba(255, 247, 239, 0.88);
+
+    text-shadow:
+        0 0 12px rgba(255, 240, 220, 0.8),
+        0 0 35px rgba(255, 218, 205, 0.6),
+        0 0 65px rgba(255, 210, 220, 0.35);
+
+    animation: nameFloating 6s ease-in-out infinite alternate;
 }
 
-/* Gentle scene breathing effect */
-.welcome-screen {
-    animation: sceneBreath 18s ease-in-out infinite alternate;
-}
-
-@keyframes sceneBreath {
+@keyframes nameFloating {
     from {
-        background-position: 49% center;
+        opacity: 0.65;
+        transform: translateY(5px);
+        filter: blur(1px);
     }
+
     to {
-        background-position: 51% center;
+        opacity: 1;
+        transform: translateY(-8px);
+        filter: blur(0);
     }
 }
 
-/* Keep foreground content above mountain effects */
-.welcome-content,
-.cloud-name,
-.music-button {
+/* ---------- WELCOME CONTENT ---------- */
+
+.welcome-content {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    width: min(90%, 650px);
+    transform: translate(-50%, -50%);
     z-index: 5;
+
+    text-align: center;
+    color: white;
+
+    padding: 20px;
+}
+
+/* Small heading */
+
+.small-text {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    color: rgba(255, 255, 255, 0.9);
+
+    margin-bottom: 22px;
+
+    animation: textAppear 1.5s ease both;
+}
+
+/* Main heading */
+
+.welcome-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 6vw, 66px);
+    font-weight: 400;
+    line-height: 1.2;
+
+    color: #fff7f3;
+
+    text-shadow:
+        0 3px 15px rgba(39, 32, 50, 0.4),
+        0 0 30px rgba(255, 224, 219, 0.25);
+
+    animation: textAppear 1.8s ease 0.4s both;
+}
+
+.welcome-content h1 span {
+    color: #ffd4d8;
+    display: inline-block;
+    animation: heartFloat 3s ease-in-out infinite;
+}
+
+@keyframes heartFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* Secondary heading */
+
+.welcome-content h2 {
+    margin-top: 12px;
+
+    font-family: Georgia, serif;
+    font-size: clamp(20px, 3vw, 29px);
+    font-weight: 400;
+    font-style: italic;
+
+    color: #ffe3dd;
+
+    text-shadow: 0 2px 12px rgba(35, 30, 50, 0.35);
+
+    animation: textAppear 1.8s ease 0.8s both;
+}
+
+/* Message */
+
+.message {
+    max-width: 450px;
+    margin: 22px auto 30px;
+
+    font-size: clamp(14px, 2vw, 17px);
+    line-height: 1.8;
+    letter-spacing: 0.4px;
+
+    color: rgba(255, 255, 255, 0.94);
+
+    text-shadow: 0 2px 10px rgba(20, 25, 40, 0.55);
+
+    animation: textAppear 1.8s ease 1.2s both;
+}
+
+/* ---------- ENTER BUTTON ---------- */
+
+.enter-button {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+
+    padding: 15px 30px;
+    border-radius: 50px;
+
+    text-decoration: none;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    color: #654b59;
+
+    background: linear-gradient(
+        135deg,
+        #fff0e8,
+        #ffdce1,
+        #ffe9d6
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+
+    box-shadow:
+        0 8px 30px rgba(40, 30, 50, 0.25),
+        0 0 20px rgba(255, 224, 220, 0.2);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+
+    animation: textAppear 1.8s ease 1.6s both;
+}
+
+.enter-button:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 35px rgba(40, 30, 50, 0.35),
+        0 0 30px rgba(255, 224, 220, 0.5);
+}
+
+/* ---------- FOOTER ---------- */
+
+.footer-text {
+    margin-top: 25px;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    text-shadow: 0 2px 8px rgba(20, 25, 40, 0.5);
+
+    animation: textAppear 1.8s ease 2s both;
+}
+
+/* ---------- MUSIC BUTTON ---------- */
+
+.music-button {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    z-index: 6;
+
+    padding: 12px 19px;
+
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    background: rgba(255, 232, 238, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(20, 20, 40, 0.15);
+
+    transition: all 0.3s ease;
+}
+
+.music-button:hover {
+    background: rgba(255, 224, 232, 0.35);
+    transform: translateY(-2px);
+}
+
+/* ---------- TEXT ANIMATION ---------- */
+
+@keyframes textAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+
+@media (max-width: 768px) {
+
+    .welcome-screen {
+        background-position: center center;
+    }
+
+    .sun {
+        width: 75px;
+        height: 75px;
+        top: 17%;
+    }
+
+    .cloud-name {
+        top: 17%;
+    }
+
+    .cloud-name span {
+        font-size: clamp(28px, 9vw, 48px);
+        letter-spacing: 7px;
+    }
+
+    .welcome-content {
+        top: 53%;
+        width: 94%;
+        padding: 12px;
+    }
+
+    .small-text {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .welcome-content h1 {
+        font-size: clamp(34px, 9vw, 48px);
+    }
+
+    .welcome-content h2 {
+        font-size: 22px;
+    }
+
+    .message {
+        font-size: 14px;
+        margin: 17px auto 23px;
+    }
+
+    .enter-button {
+        padding: 14px 24px;
+        font-size: 12px;
+    }
+
+    .music-button {
+        bottom: 15px;
+        right: 15px;
+        padding: 10px 15px;
+        font-size: 11px;
+    }
+
+    .welcome-screen::after {
+        height: 28%;
+        filter: blur(25px);
+    }
+
+    .sun-rays {
+        height: 60%;
+    }
+}
+
+/* ---------- SMALL PHONES ---------- */
+
+@media (max-width: 380px) {
+
+    .welcome-content {
+        top: 51%;
+    }
+
+    .welcome-content h1 {
+        font-size: 32px;
+    }
+
+    .message {
+        font-size: 13px;
+    }
+
+    .cloud-name span {
+        letter-spacing: 5px;
+    }
+}
+
+/* ---------- REDUCED MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
 }
