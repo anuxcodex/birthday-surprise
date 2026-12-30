@@ -17,7 +17,6 @@ body {
     height: 100svh;
     overflow: hidden;
 
-    /* REAL HIMALAYAN BACKGROUND */
     background:
         linear-gradient(
             180deg,
@@ -358,7 +357,7 @@ body {
 
 /* ===== CINEMATIC HIMALAYAN INTRO ===== */
 
-/* Slow camera movement */
+/* Background: no excessive zoom, original quality preserved */
 .welcome-screen {
     background-image:
         linear-gradient(
@@ -368,20 +367,11 @@ body {
         ),
         url("../images/himalaya.jpg");
 
-    background-size: 110% 110%;
-    background-position: center;
-    animation: mountainCamera 22s ease-in-out infinite alternate;
-}
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
 
-@keyframes mountainCamera {
-    0% {
-        background-size: 110% 110%;
-        background-position: 48% 48%;
-    }
-    100% {
-        background-size: 120% 120%;
-        background-position: 52% 55%;
-    }
+    animation: none;
 }
 
 /* Golden sunrise over mountains */
