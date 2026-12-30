@@ -354,3 +354,203 @@ body {
         animation-iteration-count: 1 !important;
     }
 }
+
+
+/* ===== CINEMATIC HIMALAYAN INTRO ===== */
+
+/* Slow camera movement */
+.welcome-screen {
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(255, 190, 210, 0.08),
+            rgba(20, 35, 55, 0.18)
+        ),
+        url("../images/himalaya.jpg");
+
+    background-size: 110% 110%;
+    background-position: center;
+    animation: mountainCamera 22s ease-in-out infinite alternate;
+}
+
+@keyframes mountainCamera {
+    0% {
+        background-size: 110% 110%;
+        background-position: 48% 48%;
+    }
+    100% {
+        background-size: 120% 120%;
+        background-position: 52% 55%;
+    }
+}
+
+/* Golden sunrise over mountains */
+.sun-glow {
+    background:
+        radial-gradient(
+            ellipse at 52% 52%,
+            rgba(255, 205, 145, 0.38),
+            rgba(255, 190, 160, 0.12) 30%,
+            transparent 65%
+        );
+
+    animation: sunlight 7s ease-in-out infinite alternate;
+}
+
+@keyframes sunlight {
+    from { opacity: 0.45; }
+    to { opacity: 1; }
+}
+
+/* Soft moving mountain mist */
+.welcome-screen::after {
+    content: "";
+    position: absolute;
+    left: -20%;
+    bottom: 20%;
+    width: 140%;
+    height: 24%;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 235, 238, 0.22),
+        rgba(255, 255, 255, 0.35),
+        transparent
+    );
+
+    filter: blur(25px);
+    animation: mountainMist 18s linear infinite;
+}
+
+@keyframes mountainMist {
+    from { transform: translateX(-15%); }
+    to { transform: translateX(15%); }
+}
+
+/* KUMKUM floating in the sky */
+.cloud-name {
+    top: 25%;
+    animation: kumkumEntrance 3s ease-out both,
+               kumkumFloat 6s ease-in-out 3s infinite;
+}
+
+.cloud-name span {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    letter-spacing: 18px;
+    color: rgba(255, 250, 238, 0.96);
+
+    text-shadow:
+        0 0 8px #fff,
+        0 0 22px rgba(255, 226, 188, 0.95),
+        0 0 55px rgba(255, 195, 174, 0.8);
+}
+
+@keyframes kumkumEntrance {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 45px);
+        filter: blur(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+        filter: blur(0);
+    }
+}
+
+@keyframes kumkumFloat {
+    0%, 100% {
+        transform: translate(-50%, 0);
+    }
+    50% {
+        transform: translate(-50%, -18px);
+    }
+}
+
+/* Welcome text appears one by one */
+.welcome-content {
+    margin-top: 210px;
+}
+
+.small-text,
+.welcome-content h1,
+.welcome-content h2,
+.message,
+.enter-button,
+.footer-text {
+    opacity: 0;
+    animation: textReveal 1.8s ease forwards;
+}
+
+.small-text {
+    animation-delay: 1.5s;
+}
+
+.welcome-content h1 {
+    animation-delay: 2.5s;
+}
+
+.welcome-content h2 {
+    animation-delay: 3.4s;
+}
+
+.message {
+    animation-delay: 4.3s;
+}
+
+.enter-button {
+    animation-delay: 5.2s;
+}
+
+.footer-text {
+    animation-delay: 5.8s;
+}
+
+@keyframes textReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(35px);
+        filter: blur(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Floating button */
+.enter-button {
+    animation:
+        textReveal 1.8s ease 5.2s forwards,
+        buttonDream 3s ease-in-out 7s infinite;
+}
+
+@keyframes buttonDream {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .cloud-name {
+        top: 26%;
+    }
+
+    .cloud-name span {
+        letter-spacing: 9px;
+        font-size: 42px;
+    }
+
+    .welcome-content {
+        margin-top: 190px;
+    }
+
+    .welcome-screen {
+        background-size: cover;
+        background-position: center center;
+    }
+}
