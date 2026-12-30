@@ -121,6 +121,44 @@
 </head>
 <body>
 
+    
+<!-- KUMKUM HIMALAYAN INTRO -->
+<div id="mountainIntro">
+
+    <div class="intro-sky"></div>
+
+    <div class="intro-sun"></div>
+
+    <div class="intro-mountains mountain-back"></div>
+    <div class="intro-mountains mountain-middle"></div>
+    <div class="intro-mountains mountain-front"></div>
+
+    <div class="intro-cloud cloud-one"></div>
+    <div class="intro-cloud cloud-two"></div>
+    <div class="intro-cloud cloud-three"></div>
+
+    <div class="intro-content">
+        <p class="intro-small">A little world, made just for you</p>
+
+        <h1>Hey Kumkum ♡</h1>
+
+        <h2>You're Special</h2>
+
+        <p class="intro-message">
+            Somewhere between the mountains and clouds,
+            there's a little surprise waiting for you...
+        </p>
+
+        <button id="enterWebsite">
+            Enter Your Little World ♡
+        </button>
+
+        <p class="intro-footer">Made with love, just for you ✨</p>
+    </div>
+
+</div>
+
+
     <!-- Main navigation -->
     <nav class="main-navbar" aria-label="Main navigation">
         <a href="#home" class="nav-logo">Kummu <span>♡</span></a>
@@ -444,6 +482,26 @@ musicToggle.addEventListener("click", async function() {
 })();
 </script>
     <script src="{{ url_for('static', filename='js/music-persist.js') }}"></script>
+
+    
+// KUMKUM INTRO BUTTON
+document.addEventListener("DOMContentLoaded", function () {
+
+    const intro = document.getElementById("mountainIntro");
+    const enterButton = document.getElementById("enterWebsite");
+
+    if (!intro || !enterButton) return;
+
+    enterButton.addEventListener("click", function () {
+        intro.classList.add("intro-hide");
+
+        setTimeout(function () {
+            intro.style.display = "none";
+        }, 1300);
+    });
+
+});
+
 
 </body>
 </html>
