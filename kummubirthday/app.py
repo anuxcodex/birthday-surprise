@@ -18,6 +18,10 @@ shared_location = None
 def home():
     return render_template("index.html")
 
+@app.route("/dream")
+def dream():
+    return render_template("dream.html")
+
 
 @app.route("/share-location", methods=["POST"])
 def share_location():
