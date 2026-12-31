@@ -14,6 +14,16 @@
 
 <main class="welcome-screen">
 
+    <video class="welcome-video"
+       autoplay
+       muted
+       loop
+       playsinline
+       preload="auto">
+    <source src="{{ url_for('static', filename='videos/himalaya.mp4') }}"
+            type="video/mp4">
+</video>
+
     <div class="sun-glow"></div>
     <div class="sun-rays"></div>
 
