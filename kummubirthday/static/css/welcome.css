@@ -718,25 +718,92 @@ body {
         scroll-behavior: auto !important;
     }
 }
+/* =================================
+   REAL HIMALAYAN VIDEO BACKGROUND
+================================= */
+
+.welcome-screen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+
+    /* Remove old photo background */
+    background: #8e849b;
+    animation: none;
+}
+
+/* Full-screen video */
 .welcome-video {
     position: absolute;
     inset: 0;
+
     width: 100%;
     height: 100%;
+
     object-fit: cover;
-    object-position: center;
+    object-position: center center;
+
     z-index: 0;
     pointer-events: none;
 }
 
-.welcome-screen {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
+/* Soft cinematic color overlay */
+.welcome-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        180deg,
+        rgba(65, 55, 100, 0.08) 0%,
+        rgba(255, 190, 190, 0.05) 45%,
+        rgba(20, 27, 45, 0.32) 100%
+    );
 }
 
-.welcome-content,
-.cloud-name,
-.music-button {
+/* Hide artificial scenery effects */
+.welcome-screen .sun,
+.welcome-screen .sun-glow,
+.welcome-screen .sun-rays,
+.welcome-screen .cloud {
+    display: none !important;
+}
+
+/* Hide old artificial fog */
+.welcome-screen::after {
+    display: none;
+}
+
+/* Keep text above video */
+.welcome-content {
+    position: absolute;
     z-index: 5;
+}
+
+.cloud-name {
+    position: absolute;
+    z-index: 5;
+}
+
+.music-button {
+    position: absolute;
+    z-index: 6;
+}
+
+/* Responsive video */
+@media (max-width: 768px) {
+    .welcome-video {
+        object-position: center center;
+    }
+}
+
+/* Loading fallback */
+.welcome-screen {
+    background-color: #8e849b;
 }
