@@ -275,9 +275,9 @@
         🎧 Play My Voice Message
     </button>
 
-    <audio id="voiceMessage">
-        <source src="{{ url_for('static', filename='audio/voice-message.mp3') }}" type="audio/mpeg">
-    </audio>
+   <audio id="voiceMessage" controls preload="auto">
+    <source src="{{ url_for('static', filename='audio/voice-message.mp3') }}" type="audio/mpeg">
+</audio>
 </div>
 
 <style>
