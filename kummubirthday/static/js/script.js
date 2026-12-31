@@ -95,5 +95,31 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+function toggleVoice() {
+    const voice = document.getElementById("voiceMessage");
+    const button = document.getElementById("voiceBtn");
 
+    if (!voice || !button) {
+        console.log("Voice audio ya button nahi mila");
+        return;
+    }
+
+    if (voice.paused) {
+        voice.play()
+            .then(() => {
+                button.textContent = "⏸ Pause Voice Message";
+            })
+            .catch((error) => {
+                console.error("Audio error:", error);
+                button.textContent = "Tap to Play Again";
+            });
+    } else {
+        voice.pause();
+        button.textContent = "🎧 Play My Voice Message";
+    }
+
+    voice.onended = function () {
+        button.textContent = "🎧 Play My Voice Message";
+    };
+}
              
