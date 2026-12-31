@@ -807,3 +807,57 @@ body {
 .welcome-screen {
     background-color: #8e849b;
 }
+/* ===== FINAL WELCOME PAGE FIX ===== */
+
+.welcome-screen {
+    background-color: #8e849b !important;
+    background-image: url("../images/himalaya.jpg") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    animation: none !important;
+}
+
+/* Video always behind content */
+.welcome-video {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    z-index: 0 !important;
+    opacity: 1 !important;
+}
+
+/* Remove old scenery */
+.welcome-screen .sun,
+.welcome-screen .sun-glow,
+.welcome-screen .sun-rays,
+.welcome-screen .cloud {
+    display: none !important;
+}
+
+.welcome-screen::after {
+    display: none !important;
+}
+
+/* Keep content visible immediately */
+.welcome-content,
+.cloud-name {
+    z-index: 5 !important;
+    animation: none !important;
+}
+
+.welcome-content .small-text,
+.welcome-content h1,
+.welcome-content h2,
+.welcome-content .message,
+.welcome-content .enter-button,
+.welcome-content .footer-text {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+.music-button {
+    z-index: 10 !important;
+}
