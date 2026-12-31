@@ -861,3 +861,30 @@ body {
 .music-button {
     z-index: 10 !important;
 }
+
+/* Remove delayed text appearance */
+.welcome-content .small-text,
+.welcome-content h1,
+.welcome-content h2,
+.welcome-content .message,
+.welcome-content .enter-button,
+.welcome-content .footer-text {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    filter: none !important;
+}
+
+/* Video stays behind everything */
+.welcome-video {
+    z-index: 0 !important;
+}
+
+.welcome-screen::before {
+    z-index: 1 !important;
+}
+
+.cloud-name,
+.welcome-content {
+    z-index: 5 !important;
+}
