@@ -718,3 +718,25 @@ body {
         scroll-behavior: auto !important;
     }
 }
+.welcome-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.welcome-screen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.welcome-content,
+.cloud-name,
+.music-button {
+    z-index: 5;
+}
