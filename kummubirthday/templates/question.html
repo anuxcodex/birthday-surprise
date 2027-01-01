@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Question ♡</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            font-family: Georgia, "Times New Roman", serif;
+            background: linear-gradient(135deg, #fff0f5, #f8e8f1 55%, #eee8f7);
+            color: #654457;
+        }
+
+        .question-card {
+            width: min(100%, 440px);
+            padding: 42px 28px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 28px;
+            box-shadow: 0 18px 55px rgba(130, 82, 111, 0.13);
+        }
+
+        .heart {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0 0 14px;
+            font-size: clamp(26px, 7vw, 34px);
+            font-weight: normal;
+        }
+
+        .question {
+            margin: 0 0 26px;
+            font-family: Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 18px;
+            border: 1px solid #e8c8d8;
+            border-radius: 14px;
+            outline: none;
+            background: #fffafd;
+            color: #654457;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: #c783a5;
+            box-shadow: 0 0 0 3px rgba(199, 131, 165, 0.13);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 16px;
+            padding: 15px;
+            border: 0;
+            border-radius: 14px;
+            background: #d994b3;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background: #c77fa1;
+            transform: translateY(-1px);
+        }
+
+        .error {
+            margin: 18px 0 0;
+            color: #bd547c;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .little-note {
+            margin: 24px 0 0;
+            color: #a98a9b;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <main class="question-card">
+        <div class="heart">♡</div>
+        <h1>One Little Question</h1>
+        <p class="question">Mera nickname ka pehla letter kya h?</p>
+
+        <form method="POST" action="{{ url_for('question') }}">
+            <input
+                type="text"
+                name="answer"
+                placeholder="Your answer..."
+                autocomplete="off"
+                maxlength="10"
+                required
+                autofocus
+            >
+            <button type="submit">That's my answer ♡</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <p class="little-note">A tiny question before your surprise 💗</p>
+    </main>
+</body>
+</html>
